@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package datasource;
+
+option go_package = "github.com/watsonmf/Resume/api/proto/datasource";
+
+message DataSource {
+  message RandSource {
+    int64 size = 1;
+    int64 seed = 2;
+    int32 dataType = 3;
+  }
+  message Reader {
+    oneof source {
+      RandSource randSource = 1;
+      bytes byteSource = 2;
+      DataSource dataSource = 3;
+    }
+  }
+  repeated Reader readers = 1;
+}

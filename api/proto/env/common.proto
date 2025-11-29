@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package env;
+
+option go_package = "github.com/watsonmf/Resume/api/proto/env";
+
+enum State {
+  UNKNOWN = 0;
+  PXE = 1;
+  BUILDING = 2;
+  BUILT = 3;
+  REGISTERING = 4;
+  ACTIVE = 5;
+  PAUSING = 6;
+  PAUSED = 7;
+  REBOOTING = 8;
+  FAULT = 9;
+}
+
+message Empty {}
+
+message Status {
+  State state = 1;
+  int64 since = 2;
+  string message = 3;
+}
+
+message Credentials {
+  string user = 1;
+  string pass = 2;
+}
+
+message DirectorInfo {
+  string address = 1;
+  Credentials systemUser = 2;
+  int32 sshPort = 3;
+  int32 directorPort = 4;
+  string tag = 5;
+}
+
+message DockerHostInfo {
+  string name = 1;
+  string address = 2;
+  int32 dockerPort = 3;
+}
+
+message ValkeyMinion {
+  string address = 1;
+  Credentials credentials = 2;
+  int32 sshPort = 3;
+  int32 valkeyPort = 4;
+}
+
+message DatagenMinion {
+  string address = 1;
+  Credentials credentials = 2;
+  int32 sshPort = 3;
+  int32 minionPort = 4;
+  string tag = 5;
+}
+
+message Minions {
+  repeated DatagenMinion datagenMinions = 1;
+}
+
+message Test{
+  string ID = 1;
+  string name = 2;
+}
+
+message TestResources {
+  Test test = 1;
+  Minions minions = 2;
+}
+
+message Ping {
+  string ID = 1;
+  string message = 2;
+}
+
+message Pong {
+  string message = 2;
+}

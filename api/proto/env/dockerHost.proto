@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package env;
+import "common.proto";
+option go_package = "github.com/watsonmf/Resume/api/proto/env";
+
+service DockerHost {
+  rpc Init(InitDHReq) returns (Empty){}
+  rpc StartDirector(DirectorReq) returns (DirectorInfo){}
+  rpc StopDirector(DirectorReq) returns (Empty){}
+  rpc Connect(ConnectDHReq) returns (ConnectDHResp){}
+  rpc Disconnect(DisconnectDHReq) returns(Empty){}
+  rpc RequestValkey(ValkeyReq) returns (ValkeyMinion){}
+  rpc RequestResources(ResourceReq) returns (Minions){}
+  rpc ReleaseResources(ReleaseReq) returns (Empty){}
+  rpc Heartbeat(Ping) returns (Pong){}
+}
+
+message InitDHReq{
+  string registry = 1;
+  DockerHostInfo self = 2;
+}
+
+message DirectorReq {
+  string envID = 1;
+  string publicKey = 2;
+  string tag = 3;
+}
+
+message ConnectDHReq {
+  string envID = 1;
+}
+
+message ConnectDHResp {
+  int64 heartbeatInterval = 1;
+}
+
+message DisconnectDHReq {
+  string envID = 1;
+}
+
+message ValkeyReq {
+  string envID = 1;
+}
+
+message ResourceReq {
+  string envID = 1;
+  string testID = 2;
+  string publicKey = 3;
+  string minionTag = 4;
+  int32 numDS3Minions = 5;
+  int32 numWarps = 6;
+}
+
+message ReleaseReq {
+  string envID = 1;
+  string testID = 2;
+}
