@@ -1,0 +1,102 @@
+icons_format = "{icon}"
+
+[theme]
+theme = "nord-dark"
+[theme.overrides]
+idle_bg = "#301B5C"
+idle_fg = "#808AFF"
+good_bg = "#301B5C"
+good_fg = "#0C8600"
+info_bg = "#301B5C"
+info_fg = "#D2BEFF"
+warning_bg = "#301B5C"
+warning_fg = "#DBB112"
+
+[icons]
+# icons = "awesome4"
+icons = "material-nf"
+[icons.overrides]
+bat = [
+    "\U000f05d6",
+    "\U000f0a9e",
+    "\U000f0a9f",
+    "\U000f0aa0",
+    "\U000f0aa1",
+    "\U000f0aa2",
+    "\U000f0aa3",
+    "\U000f0aa4",
+    "\U000f0aa5",
+]
+bat_charging = "\U000f0820"
+
+[[block]]
+block = "cpu"
+
+[[block]]
+block = "disk_space"
+path = "/"
+info_type = "available"
+alert_unit = "GB"
+interval = 30
+warning = 12.0
+alert = 6.0
+format = " $icon /:$available.eng(w:2) "
+
+[[block]]
+block = "memory"
+format = " $icon $mem_total_used_percents.eng(w:2) "
+format_alt = " $icon_swap $swap_used_percents.eng(w:2) "
+
+[[block]]
+block = "net"
+format = " $icon $ip "
+interval = 20
+
+[[block]]
+block = "bluetooth"
+mac = "20:74:CF:9D:23:32"
+disconnected_format = " "
+format = " $icon"
+[block.battery_state]
+"0..20" = "critical"
+"21..70" = "warning"
+"71..100" = "good"
+
+[[block]]
+block = "sound"
+format = "$icon {$volume.eng(w:2) |}"
+
+[[block]]
+block = "battery"
+good = 80
+warning = 30
+critical = 20
+interval = 10
+format = " $icon $percentage "
+full_format = " <span color='#0059D3'>$icon</span> "
+not_charging_format = " <span color='#0059D3'>\uf0e7</span> "
+empty_format = " $icon $percentage "
+charging_format = " $icon $percentage "
+full_threshold = 95
+empty_threshold = 40
+
+[[block]]
+block = "time"
+interval = 5
+format = " $timestamp.datetime(f:'%y年%m月%d日 %R') "
+
+[[block]]
+block = "menu"
+text = "\uf303 "
+[[block.items]]
+display = " --  Sleep  -- "
+cmd = "systemctl suspend"
+[[block.items]]
+display = " --  Reboot -- "
+cmd = "reboot"
+confirm_msg = "Are you sure you want to reboot?"
+[[block.items]]
+display = " --   Off   -- "
+cmd = "poweroff"
+confirm_msg = "Are you sure you want to power off?"
+

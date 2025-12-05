@@ -1,0 +1,20 @@
+font=noto 9
+background-color=#28557799
+border-color=#4C7899BB
+padding=2
+margin=5
+width=250
+max-icon-size=32
+
+format=<b>%s</b>\n%b
+
+[urgency=high]
+text-color=#CD3F45
+
+[mode=silent]
+invisible=1
+
+[category=system]
+invisible=0
+anchor=top-center
+

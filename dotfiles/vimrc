@@ -1,0 +1,222 @@
+" VIM Runtime Config
+" Author: Mike Watson
+" This is my attempt at an organized .vimrc. I will try to keep all depreciated options at the end of a section 
+
+" First time run
+" Install Plug if not already available
+" 		todo: check to make sure that required programs (curl, git) are installed.
+" 				also check vim version
+if empty(glob('~/.vim/autoload/plug.vim'))
+  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
+    \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  autocmd VimEnter * PlugInstall --sync | source $HOME/.vimrc
+endif
+
+" Initialize Plugins
+" 		todo: need to clean up colorscheme Plugins
+call plug#begin('~/.vim/plugged')
+
+" Themes
+Plug 'junegunn/seoul256.vim'
+Plug 'kristijanhusak/vim-hybrid-material'
+Plug 'itchyny/lightline.vim'
+Plug 'ctrlpvim/ctrlp.vim'
+Plug 'tpope/vim-fugitive'
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-commentary'
+Plug 'github/copilot.vim'
+Plug 'preservim/nerdtree'
+Plug 'Xuyuanp/nerdtree-git-plugin'
+Plug 'TaDaa/vimade'
+Plug 'christoomey/vim-tmux-navigator'
+Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' }
+Plug 'pboettch/vim-cmake-syntax'
+Plug 'rust-lang/rust.vim'
+Plug 'tpope/vim-cucumber'
+
+call plug#end()
+
+" override colors
+if !has('gui_running')
+	set t_Co=256
+endif
+
+" Vim basic settings
+syntax enable           " enable syntax processing
+set number              " show line numbers
+set cursorline          " highlight current line
+"set cursorcolumn
+set laststatus=2
+set backspace=indent,eol,start
+set t_ut=
+set splitbelow
+set splitright
+
+" Vim format settings
+set tabstop=3      		" number of visual spaces per TAB
+set shiftwidth=3
+set wrap
+set linebreak
+set formatoptions=l
+set wrapmargin=5
+set textwidth=130
+set colorcolumn=+2
+
+" Vim highligh and color settings
+let dark_colorscheme = "hybrid_reverse"
+let ll_dark_colorscheme = "wombat"
+let light_colorscheme = "seoul256-light"
+let ll_light_colorscheme = "PaperColor_light"
+execute "colorscheme " . dark_colorscheme
+set background=dark
+hi Normal ctermbg=NONE
+" Comment the below line out if no transparancy
+" hi Normal ctermbg=NONE
+hi ExtraWhiteSpace cterm=underline ctermfg=88 ctermbg=NONE    
+
+" Vim basic keymaps
+noremap <C-j> 7j7<C-e>
+noremap <C-k> 7k7<C-y>
+
+" Vim Plugin keymaps
+noremap <C-n> :NERDTreeToggle<CR>
+
+" Vim Leader keymaps
+nnoremap <leader>t :call ToggleBackground()<CR>
+
+" vim_tmux_navigator settings
+" This is a little bit of a hack becuase Alt was not being passed correctly by tmux.
+" My .tmux.conf configures the alt+[hjkl] keystrokes and $if_vim then sends C+arrow.
+" This issue with this is that it no longer works correctly without tmux.
+let g:tmux_navigator_no_mappings = 1
+nnoremap <silent> <C-Left> :TmuxNavigateLeft<CR>
+nnoremap <silent> <C-Down> :TmuxNavigateDown<CR>
+nnoremap <silent> <C-Up> :TmuxNavigateUp<CR>
+nnoremap <silent> <C-Right> :TmuxNavigateRight<CR>
+
+" Tab navigation
+nnoremap <leader>1 :1tabnext<CR>
+nnoremap <leader>2 :2tabnext<CR>
+nnoremap <leader>3 :3tabnext<CR>
+nnoremap <leader>4 :4tabnext<CR>
+nnoremap <leader>5 :5tabnext<CR>
+nnoremap <leader>6 :6tabnext<CR>
+nnoremap <leader>7 :7tabnext<CR>
+nnoremap <leader>8 :8tabnext<CR>
+nnoremap <leader>9 :9tabnext<CR>
+
+" ALE settings
+let g:ale_linters = {
+	\ 'python':['flake8'],
+	\ 'kotlin':['kotlinc'],
+	\ }
+let g:ale_python_flake8_options=' --max-line-length=120' " for some reason the space is neccessary
+let g:ale_sign_error='>'
+let g:ale_sign_warning='-'
+let g:ale_lint_on_text_changed = 'normal'
+" let g:ale_lint_on_insert_leave = 1
+
+let g:go_build_tags = "unit local sanity acceptance regression performance smoketest concurrency internal life"
+
+let g:vimade = {}
+let g:vimade.fadelevel = 0.7
+let g:vimade.enablesigns = 1
+let g:vimade.enablefocusfading = 1
+
+""" CUSTOM SETTINGS FOR LANGUAGES
+" " Go
+" autocmd BufNewFile,BufRead *.go
+"     \ set tabstop=4						|
+"     \ set softtabstop=4					|
+"     \ set shiftwidth=4					|
+"     \ set textwidth=119					|
+"     \ set expandtab						|
+"     \ set autoindent						|
+"     \ set fileformat=unix
+
+" Python
+autocmd BufNewFile,BufRead *.py
+    \ set tabstop=4						|
+    \ set softtabstop=4					|
+    \ set shiftwidth=4					|
+    \ set textwidth=119					|
+    \ set expandtab						|
+    \ set autoindent						|
+    \ set fileformat=unix
+
+" JSON
+au! BufRead,BufNewFile *.json set filetype=json
+augroup json_autocmd
+  autocmd!
+  autocmd FileType json set autoindent
+  autocmd FileType json set formatoptions=tcq2l
+  autocmd FileType json set textwidth=78 shiftwidth=2
+  autocmd FileType json set softtabstop=2 tabstop=8
+  autocmd FileType json set expandtab
+  autocmd FileType json set foldmethod=manual
+augroup END
+
+au! BufRead,BufNewFile *.yaml set filetype=yaml
+augroup yaml_autocmd
+	autocmd!
+	autocmd FileType yaml set foldlevel=4
+augroup END
+
+augroup BgHighlight
+    autocmd!
+    autocmd WinEnter * set cul | 
+	 				\ set colorcolumn=+2
+    autocmd WinLeave * set nocul  |
+	 				\ set colorcolumn=0
+augroup END
+
+" set listchars=eol:¬,tab:▸\ ,trail:~,extends:>,precedes:<,space:·
+
+" Lightline-vim config
+let g:lightline = {
+      \ 'colorscheme': g:ll_dark_colorscheme,
+      \ 'active': {
+      \   'left': [ [ 'mode', 'paste' ],
+      \             [ 'gitbranch', 'readonly', 'filename' ] ],
+      \ },
+      \ 'component_function': {
+      \   'gitbranch': 'fugitive#head',
+		\	 'filename': 'LightlineFilename',
+      \ },
+      \ }
+
+" Show filename and modification in lightline
+function! LightlineFilename()
+	let filename = expand('%:t') !=# '' ? expand('%:t') : '[No Name]'
+	let modified = &modified ? ' +' : ''
+	return filename . modified
+endfunction
+
+" Toggle the background from light to dark.
+" Using colorschemes for vim and lightline defined in variables:
+" 		g:light_colorscheme
+" 		g:dark_colorscheme
+" 		g:ll_light_colorscheme
+"		g:ll_dark_colorscheme
+function! ToggleBackground()
+	if (&background == "dark")
+		execute "colorscheme " . g:light_colorscheme
+		set background=light
+		let g:lightline.colorscheme = g:ll_light_colorscheme
+	elseif (&background == "light")
+		execute "colorscheme " . g:dark_colorscheme
+		set background=dark
+		" Comment the below line out if no transparancy
+		hi Normal ctermbg=NONE
+		let g:lightline.colorscheme = g:ll_dark_colorscheme
+	endif
+	hi CursorColumn cterm=bold ctermbg=NONE
+	hi ExtraWhiteSpace cterm=underline ctermfg=88 ctermbg=NONE
+	call lightline#init()
+	call lightline#colorscheme()
+	call lightline#update()
+endfunction
+
+if has('gui_running') == 0 && has('nvim') == 0
+	call feedkeys(":silent execute '!' | redraw!\<CR>")
+endif
